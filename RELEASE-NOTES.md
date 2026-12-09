@@ -1,0 +1,7 @@
+# Release notes
+
+## v19.1.1-test (2026-12-09)
+- First hosted release. The calculator code moves out of the Webflow page custom code into `dist/acu-calculator.js` and `dist/acu-calculator.css`, loaded from jsDelivr pinned to this tag with SRI.
+- Logic unchanged from 19.1.0-test (Actual/365 engine, Bonaire section, test-page Submit disabled). Only the version changes (`APP_VERSION = '19.1.1-test'`).
+- The markup is rendered by the script into `#acu-calculator`; the script starts on `DOMContentLoaded`, so the CMS lists and the sid restore script are always ready first.
+- Test page only. The live page keeps its 18.1.0 page code.
