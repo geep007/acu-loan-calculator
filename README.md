@@ -1,6 +1,6 @@
 # ACU Loan Calculation & Assessment Tool
 
-The browser code for ACU Credit Union's internal staff loan calculator: payment calculation (Actual/365 for monthly loans), shares requirement, financial capacity assessment, the Bonaire additional credit assessment, the summary and amortization PDFs, and the submission payload.
+The browser code for ACU Credit Union's internal staff loan calculator: payment calculation (Actual/365 dated schedule for monthly and biweekly loans, APR by the EU method), shares requirement, financial capacity assessment, the Bonaire additional credit assessment, the summary and amortization PDFs, and the submission payload.
 
 The page runs on Webflow. This repository only holds the code. **No configuration or secrets live here:** rates, fees, product limits, family references, texts and the submit flow URL are read at runtime from hidden Webflow CMS Collection Lists on the page.
 
@@ -18,12 +18,12 @@ Only tagged releases are used, through jsDelivr, pinned to the tag and checked w
 Page head (custom code):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.1.1-test/dist/acu-calculator.css" integrity="sha384-NR9KiF7JA29JrRJXBgoEKWpDSU5YTjS1pBFZF2fr9QGnGJ81Slk7NhKD3zUnJjg6" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.2.0-test/dist/acu-calculator.css" integrity="sha384-oL2kBjMK9J1qLSldp9Kty6SC0RZr6PxVa3k5uZKzXzLgpkBb9Vx1eFp9kNac9qv+" crossorigin="anonymous">
 ```
 
 Page footer (custom code): `<div id="acu-calculator"></div>`
 
-Script: `https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.1.1-test/dist/acu-calculator.js`, registered in Webflow as the hosted script **AcuCalculator** (version = release version, integrity `sha384-gD0hRtA/JKlyD5b7pk8gAglV8RrKxYdv64glXb8poW0vuBk960DmewS2Ot6b7NrS`) and applied to the page footer. jsPDF and jsPDF-AutoTable stay in the page head.
+Script: `https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.2.0-test/dist/acu-calculator.js`, registered in Webflow as the hosted script **AcuCalculator** (version = release version, integrity `sha384-A/PBAd5S4lDt71HxWPF8PB/ZD3t6lV0KncQIG7TPVQ/Tlk0Z9N11dWZJdIyMwtd4`) and applied to the page footer. jsPDF and jsPDF-AutoTable stay in the page head.
 
 ## How to release
 

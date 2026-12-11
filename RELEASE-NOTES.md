@@ -1,5 +1,12 @@
 # Release notes
 
+## v19.2.0-test (2026-12-11)
+- Biweekly loans use the same Actual/365 dated engine as monthly loans: 26 installments a year (term months × 26/12), every 14 days from the first payment date.
+- Uncollected interest: if an installment does not cover the interest due, the shortfall is collected first from the next installments and never added to the principal. It is shown in the schedule.
+- Biweekly insurance: monthly premium × insured months, spread evenly over the insured installments (the last one absorbs the rounding). TDSR/NTHP/CBS use (installment + insurance) × 26/12.
+- APR (EU method) on the actual payment dates, shown in the calculator and the summary. `APR_INCLUDES_INSURANCE` (default false).
+- Semi-monthly removed. Monthly results unchanged.
+
 ## v19.1.1-test (2026-12-09)
 - First hosted release. The calculator code moves out of the Webflow page custom code into `dist/acu-calculator.js` and `dist/acu-calculator.css`, loaded from jsDelivr pinned to this tag with SRI.
 - Logic unchanged from 19.1.0-test (Actual/365 engine, Bonaire section, test-page Submit disabled). Only the version changes (`APP_VERSION = '19.1.1-test'`).
