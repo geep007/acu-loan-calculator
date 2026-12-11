@@ -1,5 +1,8 @@
 # Release notes
 
+## v19.3.0-test (2026-12-11)
+- APR (EU method) includes insurance for Bonaire and excludes it for Curaçao and Sint Maarten, based on the Region field (`CODE_RULES.aprIncludesInsurance`; replaces `APR_INCLUDES_INSURANCE`). The label reads "APR (EU method, incl. insurance)" or "(excl. insurance)". No other changes.
+
 ## v19.2.0-test (2026-12-11)
 - Biweekly loans use the same Actual/365 dated engine as monthly loans: 26 installments a year (term months × 26/12), every 14 days from the first payment date.
 - Uncollected interest: if an installment does not cover the interest due, the shortfall is collected first from the next installments and never added to the principal. It is shown in the schedule.

@@ -18,12 +18,12 @@ Only tagged releases are used, through jsDelivr, pinned to the tag and checked w
 Page head (custom code):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.2.0-test/dist/acu-calculator.css" integrity="sha384-oL2kBjMK9J1qLSldp9Kty6SC0RZr6PxVa3k5uZKzXzLgpkBb9Vx1eFp9kNac9qv+" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.3.0-test/dist/acu-calculator.css" integrity="sha384-avv2ToUl113iaAMxM3WkyRpLISpqTk49pPaHGLQys6J6DY1Acymifl7BETr4/T/l" crossorigin="anonymous">
 ```
 
 Page footer (custom code): `<div id="acu-calculator"></div>`
 
-Script: `https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.2.0-test/dist/acu-calculator.js`, registered in Webflow as the hosted script **AcuCalculator** (version = release version, integrity `sha384-A/PBAd5S4lDt71HxWPF8PB/ZD3t6lV0KncQIG7TPVQ/Tlk0Z9N11dWZJdIyMwtd4`) and applied to the page footer. jsPDF and jsPDF-AutoTable stay in the page head.
+Script: `https://cdn.jsdelivr.net/gh/geep007/acu-loan-calculator@v19.3.0-test/dist/acu-calculator.js`, registered in Webflow as the hosted script **AcuCalculator** (version = release version, integrity `sha384-qz6wxXfJePZYnhJrNqGY8FBjFoM6RX8Ga9xUngOcLUv6LyqAZExdltDG22V4531H`) and applied to the page footer. jsPDF and jsPDF-AutoTable stay in the page head.
 
 ## How to release
 
