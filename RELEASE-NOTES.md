@@ -1,5 +1,9 @@
 # Release notes
 
+## v19.3.0 (2026-12-14) – production release
+- First hosted release for the live staff page. Code identical to v19.3.0-test except: `APP_VERSION = '19.3.0'`, `RELEASE_DATE = '2026-12-14'`, and Submit is enabled (the disabled button, the "Submission disabled on the test version." note and the `SUBMIT_DISABLED` guard are removed).
+- Includes everything since 18.1.0: Actual/365 dated schedule (monthly and biweekly), uncollected interest, biweekly insurance distribution, APR by the EU method (insurance included for Bonaire only), the Bonaire additional credit assessment section, semi-monthly removed, code hosted here and loaded with SRI.
+
 ## v19.3.0-test (2026-12-11)
 - APR (EU method) includes insurance for Bonaire and excludes it for Curaçao and Sint Maarten, based on the Region field (`CODE_RULES.aprIncludesInsurance`; replaces `APR_INCLUDES_INSURANCE`). The label reads "APR (EU method, incl. insurance)" or "(excl. insurance)". No other changes.
 
