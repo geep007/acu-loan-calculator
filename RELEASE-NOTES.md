@@ -1,5 +1,9 @@
 # Release notes
 
+## v19.4.0 (2026-12-22) – production release
+- Code identical to v19.4.0-test except: `APP_VERSION = '19.4.0'` and Submit is enabled (no disabled button, test note or `SUBMIT_DISABLED` guard).
+- Bonaire block in the on-screen assessment summary; New Car maximum term 84 months for all amounts and regions. See v19.4.0-test.
+
 ## v19.4.0-test (2026-12-22)
 - Bonaire: when the Maximum Lending Amount is filled, the on-screen Loan Assessment Summary now shows a "Bonaire assessment" block (amount in XCG + "Calculation model attached: <file name>" or "No file attached"), the same rows as the summary PDF, which already had them. Placed just before the outcomes table, as in the PDF.
 - New Car: maximum term 84 months for every amount and every region (Curaçao, Sint Maarten, Bonaire). The amount/region bands (60/72/84) are replaced by a flat 84 in `maxTerm`. No calculation changes.
