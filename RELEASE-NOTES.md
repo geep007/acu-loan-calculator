@@ -1,5 +1,9 @@
 # Release notes
 
+## v19.4.0-test (2026-12-22)
+- Bonaire: when the Maximum Lending Amount is filled, the on-screen Loan Assessment Summary now shows a "Bonaire assessment" block (amount in XCG + "Calculation model attached: <file name>" or "No file attached"), the same rows as the summary PDF, which already had them. Placed just before the outcomes table, as in the PDF.
+- New Car: maximum term 84 months for every amount and every region (Curaçao, Sint Maarten, Bonaire). The amount/region bands (60/72/84) are replaced by a flat 84 in `maxTerm`. No calculation changes.
+
 ## v19.3.0 (2026-12-14) – production release
 - First hosted release for the live staff page. Code identical to v19.3.0-test except: `APP_VERSION = '19.3.0'`, `RELEASE_DATE = '2026-12-14'`, and Submit is enabled (the disabled button, the "Submission disabled on the test version." note and the `SUBMIT_DISABLED` guard are removed).
 - Includes everything since 18.1.0: Actual/365 dated schedule (monthly and biweekly), uncollected interest, biweekly insurance distribution, APR by the EU method (insurance included for Bonaire only), the Bonaire additional credit assessment section, semi-monthly removed, code hosted here and loaded with SRI.

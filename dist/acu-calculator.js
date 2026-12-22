@@ -128,12 +128,12 @@ const ACU_MARKUP=`<section class="loan-section">
 <h3 class="staff-sub">Assessment results</h3><p class="staff-help">CBS margin follows the product-specific formulas in the Excel worksheet. Enter only obligations remaining after refinancing. The proposed payment is automatically included.</p><div style="overflow-x:auto"><table class="staff-table"><thead><tr><th>Product assessment</th><th>TDSR actual / limit</th><th>TDSR headroom</th><th>NTHP headroom</th><th>CBS margin (Excel)</th><th>Outcome</th></tr></thead><tbody id="assessmentRows"></tbody></table></div>
 <p class="staff-help">TDSR, NTHP and family poverty references follow the visible Loan Decision Calculation worksheet. Results are computed for all four categories, as in Excel. The final lending decision remains with ACU.</p>
 </div></section>
-<section class="staff-card" id="amortizationCard"><div class="staff-title"><h2>Amortization Schedule</h2><p>Payment breakdown by period: Actual/365 interest on the payment dates (monthly and biweekly).</p></div><div class="staff-content"><div id="scheduleNote" class="staff-notice"></div><div class="staff-actions final-actions schedule-toggle"><button type="button" id="toggleSchedule" aria-expanded="false" aria-controls="scheduleWrap">View Amortization Schedule</button></div><div id="scheduleWrap" style="overflow:auto;max-height:420px" hidden><table class="staff-table"><thead><tr><th>#</th><th>Date</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Insurance</th><th>Balance</th><th>Uncollected interest</th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div></section><section class="staff-card" id="finalSummary"><div class="staff-title"><h2>Loan Assessment Summary</h2><p>Review the calculation results before submitting the assessment.</p></div><div class="staff-content"><div class="staff-notice policy-warn" id="reviewFlags" hidden></div><div class="staff-summary" id="summaryDetails"></div><div class="blocking-errors" id="blockingErrors" role="alert" hidden></div><div class="staff-actions final-actions"><button type="button" id="exportSchedule">Download Amortization Schedule</button><button type="button" id="exportPdf">Download Summary PDF</button><button type="button" id="submitAssessment">Submit Assessment</button><button type="button" class="alt" id="clearAll">Clear</button></div><div class="submission-panel"><p>Downloading a PDF does not submit the assessment.</p><p id="submissionStatus" role="status" aria-live="polite">Not submitted yet.</p></div></div></section>
+<section class="staff-card" id="amortizationCard"><div class="staff-title"><h2>Amortization Schedule</h2><p>Payment breakdown by period: Actual/365 interest on the payment dates (monthly and biweekly).</p></div><div class="staff-content"><div id="scheduleNote" class="staff-notice"></div><div class="staff-actions final-actions schedule-toggle"><button type="button" id="toggleSchedule" aria-expanded="false" aria-controls="scheduleWrap">View Amortization Schedule</button></div><div id="scheduleWrap" style="overflow:auto;max-height:420px" hidden><table class="staff-table"><thead><tr><th>#</th><th>Date</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Insurance</th><th>Balance</th><th>Uncollected interest</th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div></section><section class="staff-card" id="finalSummary"><div class="staff-title"><h2>Loan Assessment Summary</h2><p>Review the calculation results before submitting the assessment.</p></div><div class="staff-content"><div class="staff-notice policy-warn" id="reviewFlags" hidden></div><div class="staff-summary" id="summaryDetails"></div><div class="blocking-errors" id="blockingErrors" role="alert" hidden></div><div class="staff-actions final-actions"><button type="button" id="exportSchedule">Download Amortization Schedule</button><button type="button" id="exportPdf">Download Summary PDF</button><button type="button" id="submitAssessment" disabled aria-describedby="submitDisabledNote" style="opacity:.45;cursor:not-allowed;filter:grayscale(1)">Submit Assessment</button><button type="button" class="alt" id="clearAll">Clear</button></div><div class="submission-panel"><p id="submitDisabledNote"><strong>Submission disabled on the test version.</strong></p><p>Downloading a PDF does not submit the assessment.</p><p id="submissionStatus" role="status" aria-live="polite">Not submitted yet.</p></div></div></section>
 </div>
 </section>`;
 {const root=document.getElementById('acu-calculator')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'acu-calculator'}));root.innerHTML=ACU_MARKUP;}
 /* ===== Release (single source for version and date) ===== */
-const APP_VERSION='19.3.0', RELEASE_DATE='2026-12-14';
+const APP_VERSION='19.4.0-test', RELEASE_DATE='2026-12-22';
 document.title='ACU Loan Calculation & Assessment Tool v'+APP_VERSION;
 /* ===== Actual/365 schedule (monthly and biweekly). Dates: monthly = same day each month (last day in shorter months); biweekly = every 14 days from the first payment date.
    Interest = round2(balance x rate x days/365); installment = exact level payment on the dated schedule, rounded UP to the cent; last = remaining balance + interest.
@@ -214,7 +214,7 @@ aprIncludesInsurance:region=>region==='Bonaire' // APR (EU method): Bonaire incl
 };
 const aprLabel=inc=>'APR (EU method, '+(inc?'incl.':'excl.')+' insurance)';
 // Max term in months per product key, by amount and region
-function maxTerm(k,a){const b=val('region')==='Bonaire';const personal=b?(a<=5000?24:a<=15000?36:a<=30000?48:a<=65000?60:72):(a<=5000?36:a<=10000?48:a<=25000?60:a<=45000?84:a<=65000?96:108);return ({komun:personal,flex:a<=15000?48:a<=30000?60:a<=45000?72:84,newcar:a<=35000?60:b||a<=75000?72:84,used:Math.min(personal,b?60:96),fiancuito:Math.min(personal,b?60:96),student:24,study:12,green:120,aliv:120,senior:120,special:120})[k];}
+function maxTerm(k,a){const b=val('region')==='Bonaire';const personal=b?(a<=5000?24:a<=15000?36:a<=30000?48:a<=65000?60:72):(a<=5000?36:a<=10000?48:a<=25000?60:a<=45000?84:a<=65000?96:108);return ({komun:personal,flex:a<=15000?48:a<=30000?60:a<=45000?72:84,newcar:84,used:Math.min(personal,b?60:96),fiancuito:Math.min(personal,b?60:96),student:24,study:12,green:120,aliv:120,senior:120,special:120})[k];}
 /* ===== End of code rules ===== */
 const $=id=>document.getElementById(id);
 const money=n=>'XCG '+n.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -320,7 +320,7 @@ const blocks=()=>[['Assessment identification',[['eLoan Submission ID',sid||'Not
 ['Monthly obligations detail',oblRows.length?oblRows:[['Recorded obligations','None']]],
 ['Financial Capacity Overview',outcomes.map(x=>[x[0]+' | TDSR / NTHP / CBS',fmt(x[1])+' / '+fmt(x[2])+' / '+fmt(x[3])])]];
 const comparison='<div class="staff-loan-comparison"><h3>If the member applies for one of these loans</h3><p class="staff-comparison-note">Assessment result by loan category, based on the financial information entered above.</p><table class="staff-table"><thead><tr><th>Loan category</th><th>Assessment result</th></tr></thead><tbody>'+outcomes.map(x=>'<tr><td>'+escapeHTML(x[0])+'</td><td>'+status(x[4])+'</td></tr>').join('')+'</tbody></table></div>';
-const renderSummary=()=>{el('summaryDetails').innerHTML=blocks().map(b=>'<div><h3>'+escapeHTML(b[0])+'</h3>'+b[1].map(r=>row(escapeHTML(r[0]),escapeHTML(r[1]).replace(/\n/g,'<br>'))).join('')+'</div>').join('')+comparison;};
+const renderSummary=()=>{const bq=BONAIRE.pdfRows();el('summaryDetails').innerHTML=[...blocks(),...(bq?[['Bonaire assessment',bq]]:[])].map(b=>'<div><h3>'+escapeHTML(b[0])+'</h3>'+b[1].map(r=>row(escapeHTML(r[0]),escapeHTML(r[1]).replace(/\n/g,'<br>'))).join('')+'</div>').join('')+comparison;};
 // Submission payload values: numbers rounded to 2 decimals, percentages as e.g. 7.8
 const r2=v=>Number.isFinite(v)?Math.round(v*100)/100:null;
 const [fx,al,ko,fi]=outcomes;
@@ -437,9 +437,9 @@ refresh();if(!guard())return;
 try{summaryPdf(currentCalcId()).save(fileName(last.sid,'summary'));}catch(e){say('Could not create the summary PDF: '+e.message);}
 });
 
-let submitting=false;
+let submitting=false;const SUBMIT_DISABLED=true;
 el('submitAssessment').addEventListener('click',async()=>{
-if(submitting)return;
+if(SUBMIT_DISABLED||submitting)return;
 if(submitted&&!confirm('This assessment was already submitted. Submit again as a new version?'))return;
 refresh();
 if(!guard())return;
